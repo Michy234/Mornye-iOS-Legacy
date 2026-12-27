@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A15000000000000000000001 /* IosDirectoryAccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15000000000000000000002 /* IosDirectoryAccess.swift */; };
 		A02700000000000000000011 /* LinkNowPlayingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02700000000000000000001 /* LinkNowPlayingState.swift */; };
 		A02700000000000000000012 /* LinkNowPlayingBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02700000000000000000004 /* LinkNowPlayingBridge.swift */; };
 		A02700000000000000000013 /* LinkNowPlayingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02700000000000000000001 /* LinkNowPlayingState.swift */; };
@@ -104,6 +105,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A15000000000000000000002 /* IosDirectoryAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IosDirectoryAccess.swift; sourceTree = "<group>"; };
 		A02700000000000000000001 /* LinkNowPlayingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkNowPlayingState.swift; sourceTree = "<group>"; };
 		A02700000000000000000002 /* LinkNowPlayingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkNowPlayingClient.swift; sourceTree = "<group>"; };
 		A02700000000000000000003 /* LinkNowPlayingExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkNowPlayingExtension.swift; sourceTree = "<group>"; };
@@ -281,6 +283,7 @@
 				97C147021CF9000F007C117D /* Info.plist */,
 				1498D2321E8E86230040F4C2 /* GeneratedPluginRegistrant.h */,
 				1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */,
+				A15000000000000000000002 /* IosDirectoryAccess.swift */,
 				74858FAE1ED2DC5600515810 /* AppDelegate.swift */,
 				ADB5C9A1F7C54B2287A00012 /* ContinuedWorkTask.swift */,
 				A02700000000000000000004 /* LinkNowPlayingBridge.swift */,
@@ -368,16 +371,12 @@
 				97C146EB1CF9000F007C117D /* Frameworks */,
 				97C146EC1CF9000F007C117D /* Resources */,
 				9705A1C41CF9048500538489 /* Embed Frameworks */,
-				F59500000000000000000024 /* Embed App Extensions */,
-				A02700000000000000000024 /* Embed Now Playing Extension */,
 				3B06AD1E1E4923F5004D2608 /* Thin Binary */,
 				936893445B11DF44026A1E38 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				F59500000000000000000051 /* PBXTargetDependency */,
-				A02700000000000000000031 /* PBXTargetDependency */,
 			);
 			name = Runner;
 			packageProductDependencies = (
@@ -569,12 +568,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A15000000000000000000001 /* IosDirectoryAccess.swift in Sources */,
 				74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */,
 				ADB5C9A1F7C54B2287A00011 /* ContinuedWorkTask.swift in Sources */,
-				A02700000000000000000011 /* LinkNowPlayingState.swift in Sources */,
 				A02700000000000000000012 /* LinkNowPlayingBridge.swift in Sources */,
 				F59500000000000000000011 /* PlayerWidgetState.swift in Sources */,
-				F59500000000000000000012 /* PlayerControlIntent.swift in Sources */,
 				F59500000000000000000013 /* PlayerWidgetBridge.swift in Sources */,
 				AC7100000000000000000011 /* FlutterRequests.swift in Sources */,
 				AC7100000000000000000012 /* AppActionsBridge.swift in Sources */,

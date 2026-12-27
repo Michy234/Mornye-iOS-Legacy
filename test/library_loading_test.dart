@@ -82,6 +82,14 @@ class _LibraryDatabase implements LibraryDatabase {
       sources.where((source) => source.path == path).firstOrNull;
 
   @override
+  Future<void> upsertSource(LocalLibrarySource updated) async {
+    sources = [
+      for (final source in sources)
+        source.id == updated.id ? updated : source,
+    ];
+  }
+
+  @override
   Future<void> migrateLegacySource({
     required String path,
     required String displayName,
@@ -185,6 +193,26 @@ void main() {
   tearDown(() async {
     container.dispose();
     await music.delete(recursive: true);
+  });
+
+  test('reselecting a saved folder replaces its expired bookmark', () async {
+    database.sources = [
+      database.sources.single.copyWith(bookmark: 'expired', available: false),
+    ];
+    probe = (path, {bookmark}) async => bookmark == 'renewed';
+    container.read(localLibraryProvider);
+    await _waitFor(() => !container.read(localLibraryProvider).isLoading);
+    final source = await library.addSource(
+      path: music.path,
+      displayName: 'Music',
+      bookmark: 'renewed',
+    );
+    await library.refreshSourceAvailability();
+    expect(source.id, 'music');
+    expect(source.trackCount, 2);
+    expect(source.bookmark, 'renewed');
+    expect(database.sources.single.bookmark, 'renewed');
+    expect(database.sources.single.available, isTrue);
   });
 
   test('disposed startup skips the deferred library load', () async {

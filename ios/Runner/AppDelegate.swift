@@ -37,7 +37,7 @@ import UniformTypeIdentifiers
     private var pendingSessionGrantEvents: [[String: Any]] = []
 
     private let securityScopedAccessLock = NSLock()
-    private var securityScopedAccesses: [String: (URL, CoreDirectoryScope)] = [:]
+    private var securityScopedAccesses: [String: (IosDirectoryAccess, CoreDirectoryScope)] = [:]
 
     private var pendingDirectoryPickerResult: FlutterResult?
     private var audioOpenChannel: FlutterMethodChannel?
@@ -970,24 +970,18 @@ import UniformTypeIdentifiers
             )
         }
 
-        guard url.startAccessingSecurityScopedResource() else {
-            throw NSError(
-                domain: "Mornye",
-                code: -1,
-                userInfo: [NSLocalizedDescriptionKey: "Failed to start accessing security-scoped resource at \(url.path)"]
-            )
-        }
+        let access = try IosDirectoryAccess(url: url)
 
         let scope: CoreDirectoryScope
         do {
             scope = try coreBackend.openDownloadDirectory(path: url.path)
         } catch {
-            url.stopAccessingSecurityScopedResource()
+            access.close()
             throw error
         }
         let token = UUID().uuidString
         securityScopedAccessLock.lock()
-        securityScopedAccesses[token] = (url, scope)
+        securityScopedAccesses[token] = (access, scope)
         securityScopedAccessLock.unlock()
         return ["path": url.path, "token": token]
     }
@@ -998,7 +992,7 @@ import UniformTypeIdentifiers
         let lease = securityScopedAccesses.removeValue(forKey: token)
         securityScopedAccessLock.unlock()
         lease?.1.close()
-        lease?.0.stopAccessingSecurityScopedResource()
+        lease?.0.close()
     }
 }
 
@@ -1029,7 +1023,7 @@ extension AppDelegate: UIDocumentPickerDelegate {
             }
             do {
                 let bookmarkData = try url.bookmarkData(
-                    options: [],
+                    options: .minimalBookmark,
                     includingResourceValuesForKeys: nil,
                     relativeTo: nil
                 )
